@@ -184,7 +184,7 @@ let color = colors[0],
 function render() {
   $("stage").innerHTML =
     controls() +
-    `<section><div class="tools">${colors.map((c, i) => `<button data-action="color" data-id="${i}" style="background:${c}" aria-label="${t("Color", "Color")} ${i + 1}">${color === c ? "✓" : "●"}</button>`).join("")}${btn("undo", t("Undo", "Deshacer"), "", true)}${btn("png", "PNG")}<strong id="count"></strong></div><canvas width="1000" height="600" style="background-image:radial-gradient(#b8c8d1 1px,transparent 1px);background-size:20px 20px" id="canvas"></canvas></section>`;
+    `<section><div class="tools"><strong>${t("Ink color","Color de tinta")}</strong>${colors.map((c, i) => `<button data-action="color" data-id="${i}" style="background:${c}" aria-pressed="${color===c}" aria-label="${t(["Navy","Green","Red","Blue"][i],["Azul marino","Verde","Rojo","Azul"][i])}">${color === c ? "✓" : "●"}</button>`).join("")}${btn("undo", t("Undo", "Deshacer"), "", true)}${btn("png", t("Download PNG","Descargar PNG"))}<strong id="count"></strong></div><canvas width="1000" height="600" style="background-image:radial-gradient(#b8c8d1 1px,transparent 1px);background-size:20px 20px" id="canvas"></canvas></section>`;
   bindDrawing($("canvas"), (points) => send({ points, color }).catch(failure));
   paint();
 }

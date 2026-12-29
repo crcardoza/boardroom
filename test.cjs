@@ -30,6 +30,7 @@ const { chromium } = require("playwright-core");
     );
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), "Boardroom");
+    await page.getByText("Ink color",{exact:true}).first().waitFor();
     const box = await page.locator("canvas").boundingBox();
     await page.mouse.move(box.x + 35, box.y + 30);
     await page.mouse.down();
